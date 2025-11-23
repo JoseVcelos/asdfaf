@@ -1,0 +1,661 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Alpha Empreiteira & Design Ltda - Expert nonresidential construction and contracting services in Trairi, Ceará. Led by Jose Florencio Barbosa De Vasconcelos.">
+    <title>ALPHA | Empreiteira & Design</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600&family=Roboto+Condensed:wght@400;700&display=swap" rel="stylesheet">
+
+    <style>
+        /* =========================================
+           1. VARIABLES & RESET
+           ========================================= */
+        :root {
+            --primary-dark: #2C3E50;        /* Concrete Grey - Stability */
+            --primary-orange: #FF8C00;      /* Safety Orange - Construction */
+            --secondary-light: #ECF0F1;     /* Light Grey Background */
+            --white: #ffffff;
+            --text-main: #34495E;
+            --container-width: 1150px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Open Sans', sans-serif;
+            color: var(--text-main);
+            line-height: 1.6;
+            background-color: var(--white);
+        }
+
+        h1, h2, h3, h4 {
+            font-family: 'Roboto Condensed', sans-serif;
+            text-transform: uppercase;
+            color: var(--primary-dark);
+            margin-bottom: 1rem;
+            line-height: 1.2;
+        }
+
+        a { text-decoration: none; transition: 0.3s; color: inherit; }
+        ul { list-style: none; }
+        img { max-width: 100%; display: block; }
+
+        /* =========================================
+           2. UTILITIES
+           ========================================= */
+        .container {
+            max-width: var(--container-width);
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .section-padding {
+            padding: 100px 0;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 60px;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .section-header span {
+            display: block;
+            color: var(--primary-orange);
+            font-weight: 700;
+            font-size: 1rem;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .section-header h2 {
+            font-size: 3rem;
+            font-weight: 700;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 15px 40px;
+            background-color: var(--primary-orange);
+            color: var(--white);
+            font-family: 'Roboto Condensed', sans-serif;
+            font-weight: 700;
+            font-size: 1.1rem;
+            text-transform: uppercase;
+            border: 2px solid var(--primary-orange);
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .btn:hover {
+            background-color: transparent;
+            color: var(--primary-orange);
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 2px solid var(--white);
+            color: var(--white);
+        }
+
+        .btn-outline:hover {
+            background: var(--white);
+            color: var(--primary-dark);
+        }
+
+        /* =========================================
+           3. HEADER
+           ========================================= */
+        header {
+            background-color: var(--primary-dark);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 4px solid var(--primary-orange);
+        }
+
+        .nav-wrapper {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 90px;
+        }
+
+        .logo {
+            font-family: 'Roboto Condensed', sans-serif;
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--white);
+            line-height: 1;
+        }
+
+        .logo span {
+            color: var(--primary-orange);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 30px;
+        }
+
+        .nav-links a {
+            color: var(--secondary-light);
+            font-weight: 600;
+            text-transform: uppercase;
+            font-size: 0.9rem;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary-orange);
+        }
+
+        /* =========================================
+           4. HERO SECTION
+           ========================================= */
+        .hero {
+            height: 100vh;
+            background: linear-gradient(rgba(44, 62, 80, 0.8), rgba(44, 62, 80, 0.7)),
+                        url('https://images.unsplash.com/photo-1504917595217-d4dc5ebe6122?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80'); /* Construction Planning */
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: var(--white);
+            margin-top: 90px;
+        }
+
+        .hero-content {
+            max-width: 800px;
+        }
+
+        .hero-content h1 {
+            font-size: 4.5rem;
+            color: var(--white);
+            margin-bottom: 20px;
+            line-height: 1.1;
+        }
+
+        .hero-content p {
+            font-size: 1.4rem;
+            margin-bottom: 40px;
+            font-weight: 300;
+            color: #bdc3c7;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* =========================================
+           5. ABOUT US
+           ========================================= */
+        .about {
+            background-color: var(--white);
+        }
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 70px;
+            align-items: center;
+        }
+
+        .about-text h3 {
+            font-size: 2.5rem;
+            margin-bottom: 25px;
+        }
+
+        .about-text p {
+            margin-bottom: 20px;
+            font-size: 1.1rem;
+            color: #7f8c8d;
+        }
+
+        .principal-badge {
+            margin-top: 30px;
+            padding: 20px;
+            background-color: var(--secondary-light);
+            border-left: 5px solid var(--primary-orange);
+            display: inline-block;
+        }
+
+        .principal-badge h4 {
+            margin-bottom: 5px;
+            font-size: 1.2rem;
+        }
+
+        .principal-badge span {
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-weight: 600;
+            color: var(--primary-dark);
+        }
+
+        .about-img {
+            position: relative;
+        }
+
+        .about-img img {
+            border-bottom: 10px solid var(--primary-orange);
+        }
+
+        /* =========================================
+           6. SERVICES
+           ========================================= */
+        .services {
+            background-color: var(--secondary-light);
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+        }
+
+        .service-card {
+            background: var(--white);
+            padding: 50px 30px;
+            border-top: 5px solid transparent;
+            transition: 0.3s;
+            text-align: center;
+        }
+
+        .service-card:hover {
+            border-top-color: var(--primary-orange);
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+
+        .service-icon {
+            font-size: 3rem;
+            color: var(--primary-dark);
+            margin-bottom: 25px;
+        }
+
+        .service-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+        }
+
+        .service-card p {
+            color: #7f8c8d;
+            font-size: 0.95rem;
+        }
+
+        /* =========================================
+           7. ADVANTAGES
+           ========================================= */
+        .advantages {
+            background-color: var(--primary-dark);
+            color: var(--white);
+        }
+
+        .advantages .section-header h2 { color: var(--white); }
+
+        .adv-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 50px;
+        }
+
+        .adv-item {
+            background: rgba(255,255,255,0.05);
+            padding: 30px;
+            border-left: 3px solid var(--primary-orange);
+        }
+
+        .adv-item h4 {
+            color: var(--primary-orange);
+            font-size: 1.4rem;
+            margin-bottom: 15px;
+        }
+
+        .adv-item p {
+            color: #bdc3c7;
+            font-weight: 300;
+        }
+
+        /* =========================================
+           8. PROCESS
+           ========================================= */
+        .process {
+            background-color: var(--white);
+        }
+
+        .process-wrapper {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 60px;
+            position: relative;
+        }
+
+        .process-wrapper::before {
+            content: '';
+            position: absolute;
+            top: 40px;
+            left: 10%;
+            right: 10%;
+            height: 4px;
+            background-color: var(--secondary-light);
+            z-index: 0;
+        }
+
+        .step {
+            position: relative;
+            z-index: 1;
+            background: var(--white);
+            padding: 0 20px;
+            width: 30%;
+            text-align: center;
+        }
+
+        .step-icon {
+            width: 80px;
+            height: 80px;
+            background: var(--primary-dark);
+            color: var(--primary-orange);
+            border-radius: 50%;
+            font-size: 2rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            border: 4px solid var(--white);
+            box-shadow: 0 0 0 5px var(--secondary-light);
+        }
+
+        /* =========================================
+           9. CONTACT FORM
+           ========================================= */
+        .contact {
+            background-color: var(--secondary-light);
+        }
+
+        .contact-wrapper {
+            display: grid;
+            grid-template-columns: 1fr 1.5fr;
+            background: var(--white);
+            box-shadow: 0 15px 50px rgba(0,0,0,0.05);
+        }
+
+        .contact-info {
+            background-color: var(--primary-dark);
+            color: var(--white);
+            padding: 60px;
+        }
+
+        .contact-info h3 {
+            color: var(--white);
+            font-size: 2rem;
+            margin-bottom: 30px;
+        }
+
+        .info-item {
+            margin-bottom: 30px;
+        }
+
+        .info-item label {
+            display: block;
+            color: var(--primary-orange);
+            font-weight: 700;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            margin-bottom: 5px;
+        }
+
+        .info-item p {
+            font-size: 1.1rem;
+        }
+
+        .contact-form {
+            padding: 60px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 15px;
+            border: 2px solid #e0e0e0;
+            font-family: 'Open Sans', sans-serif;
+            font-size: 1rem;
+            background: #fafafa;
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--primary-orange);
+            background: #fff;
+        }
+
+        textarea.form-control {
+            height: 150px;
+            resize: none;
+        }
+
+        .btn-submit {
+            width: 100%;
+            border: none;
+        }
+
+        /* =========================================
+           10. FOOTER
+           ========================================= */
+        footer {
+            background-color: #1a252f;
+            color: #7f8c8d;
+            padding: 60px 0 30px;
+            text-align: center;
+            font-size: 0.9rem;
+        }
+
+        .footer-brand {
+            font-family: 'Roboto Condensed', sans-serif;
+            font-size: 1.8rem;
+            color: var(--white);
+            font-weight: 700;
+            margin-bottom: 15px;
+            display: block;
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 992px) {
+            .hero-content h1 { font-size: 3.5rem; }
+            .about-grid, .services-grid, .adv-grid, .contact-wrapper { grid-template-columns: 1fr; }
+            .process-wrapper { flex-direction: column; gap: 40px; }
+            .process-wrapper::before { display: none; }
+            .step { width: 100%; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="container nav-wrapper">
+            <div class="logo">ALPHA <span>EMPREITEIRA</span></div>
+            <nav class="nav-links">
+                <a href="#about">Company</a>
+                <a href="#services">Services</a>
+                <a href="#process">Process</a>
+                <a href="#contact">Contact</a>
+            </nav>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="container hero-content">
+            <h1>Construction Strength.<br>Design Intelligence.</h1>
+            <p>Alpha Empreiteira & Design Ltda builds the foundations for business growth in Trairi and Ceará. We combine heavy construction capability with precision planning.</p>
+            <a href="#contact" class="btn btn-outline">Get a Quote</a>
+        </div>
+    </section>
+
+    <section id="about" class="about section-padding">
+        <div class="container">
+            <div class="about-grid">
+                <div class="about-text">
+                    <div class="section-header" style="text-align: left; margin: 0 0 30px 0;">
+                        <span>Our Profile</span>
+                        <h2>Building With Purpose</h2>
+                    </div>
+                    <p>Located in Trairi, Ceará, Alpha Empreiteira & Design Ltda is a premier construction firm dedicated to the nonresidential building sector. Our name "Alpha" reflects our commitment to being the first choice for industrial and commercial projects in the region.</p>
+                    <p>Under the leadership of Jose Florencio Barbosa De Vasconcelos, we bring structure to complexity. We bridge the gap between the raw power of an "Empreiteira" (Contractor) and the careful thought process of "Design," ensuring that every build is both robust and functional.</p>
+                    <p>From foundational work to structural completion, our team operates with a strict adherence to safety norms and project timelines.</p>
+                    
+                    <div class="principal-badge">
+                        <h4>Jose Florencio Barbosa De Vasconcelos</h4>
+                        <span>Key Principal & Director</span>
+                    </div>
+                </div>
+                <div class="about-img">
+                    <img src="https://images.unsplash.com/photo-1541888946425-d81bb19240f5?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Construction Site Ceara">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="services" class="services section-padding">
+        <div class="container">
+            <div class="section-header">
+                <span>Capabilities</span>
+                <h2>What We Build</h2>
+            </div>
+            <div class="services-grid">
+                <div class="service-card">
+                    <div class="service-icon">&#9874;</div> <h3>General Contracting</h3>
+                    <p>We act as the primary "Empreiteira" for nonresidential builds. We manage labor, materials, and on-site execution for warehouses, factories, and commercial units.</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">&#128208;</div> <h3>Technical Design</h3>
+                    <p>Our design services focus on structural feasibility and efficiency. We create technical plans that ensure your industrial facility is optimized for operations.</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">&#127970;</div> <h3>Civil Infrastructure</h3>
+                    <p>Execution of essential infrastructure for business parks and industrial zones in Ceará. We lay the groundwork that supports heavy enterprise activity.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="advantages section-padding">
+        <div class="container">
+            <div class="section-header">
+                <span style="color: var(--secondary-light);">Why Choose Us</span>
+                <h2 style="color: var(--white);">The Alpha Standard</h2>
+            </div>
+            <div class="adv-grid">
+                <div class="adv-item">
+                    <h4>Local Strength</h4>
+                    <p>Based in Trairi, we understand the local terrain, supply chains, and regulatory environment of Ceará, ensuring smooth project delivery.</p>
+                </div>
+                <div class="adv-item">
+                    <h4>Principal Leadership</h4>
+                    <p>Jose Florencio Barbosa De Vasconcelos brings hands-on experience to every project, ensuring that executive decisions are made quickly and correctly.</p>
+                </div>
+                <div class="adv-item">
+                    <h4>Turnkey Execution</h4>
+                    <p>We handle everything from the initial design sketch to the final concrete pour. One partner, total accountability for your construction project.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="process" class="process section-padding">
+        <div class="container">
+            <div class="section-header">
+                <span>Workflow</span>
+                <h2>From Ground to Roof</h2>
+            </div>
+            <div class="process-wrapper">
+                <div class="step">
+                    <div class="step-icon">1</div>
+                    <h3>Planning</h3>
+                    <p>We assess the site in Trairi and develop a comprehensive construction plan aligned with your budget.</p>
+                </div>
+                <div class="step">
+                    <div class="step-icon">2</div>
+                    <h3>Design</h3>
+                    <p>Our team finalizes technical drawings and structural requirements, preparing for mobilization.</p>
+                </div>
+                <div class="step">
+                    <div class="step-icon">3</div>
+                    <h3>Build</h3>
+                    <p>We execute the construction with rigorous oversight, safety protocols, and quality control.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact" class="contact section-padding">
+        <div class="container">
+            <div class="contact-wrapper">
+                <div class="contact-info">
+                    <h3>Start Your Project</h3>
+                    <p style="color: #bdc3c7; margin-bottom: 30px;">Ready to build in Ceará? Contact Alpha Empreiteira for a professional consultation.</p>
+                    
+                    <div class="info-item">
+                        <label>Headquarters</label>
+                        Trairi, Ceará<br>Brazil
+                    </div>
+                    <div class="info-item">
+                        <label>Email</label>
+                        info@alphaempreiteira.info
+                    </div>
+                    <div class="info-item">
+                        <label>Principal</label>
+                        Jose Florencio Barbosa De Vasconcelos
+                    </div>
+                </div>
+
+                <div class="contact-form">
+                    <form action="#" method="POST">
+                        <div class="form-group">
+                            <input type="text" class="form-control" placeholder="Company Name" required>
+                        </div>
+                        <div class="form-group">
+                            <input type="email" class="form-control" placeholder="Email Address" required>
+                        </div>
+                        <div class="form-group">
+                            <input type="text" class="form-control" placeholder="Project Type (e.g. Warehouse, Office)">
+                        </div>
+                        <div class="form-group">
+                            <textarea class="form-control" placeholder="Tell us about your project..."></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-submit">Send Inquiry</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <div class="footer-brand">ALPHA EMPREITEIRA</div>
+            <p>&copy; 2023 Alpha Empreiteira & Design Ltda. All Rights Reserved.</p>
+            <p style="margin-top: 10px; opacity: 0.6;">Trairi, CE | info@alphaempreiteira.info</p>
+        </div>
+    </footer>
+
+</body>
+</html>
